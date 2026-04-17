@@ -16,28 +16,32 @@ def main():
 
         print_menu()
 
-        choice = input( "Elige una opcion ")
+        try:
 
-        if choice == "1":
-            description = input ("Descripción de Tarea: ")
-            manager.add_task(description)
+            choice = input( "Elige una opcion ")
 
-        elif choice == "2":
-            manager.list_tasks()
-            
-        elif choice == "3":
-            id = input ("Ingrese id de la tarea a completar: ")
-            manager.complete_task(id)
+            if choice == "1":
+                description = input ("Descripción de Tarea: ")
+                manager.add_task(description)
 
-        elif choice == "4":
-            id = input ("Ingrese id de la tarea a eliminar: ")
-            manager.delete_task(id)
+            elif choice == "2":
+                manager.list_tasks()
+                
+            elif choice == "3":
+                id = int(input ("Ingrese id de la tarea a completar: "))
+                manager.complete_task(id)
 
-        elif choice == "5":
-            print("Saliendo")
-            break
-        else:
-            print("Opción no válida. Seleccione otra.")
-            
+            elif choice == "4":
+                id = int(input ("Ingrese id de la tarea a eliminar: "))
+                manager.delete_task(id)
+
+            elif choice == "5":
+                print("Saliendo")
+                break
+            else:
+                print("Opción no válida. Seleccione otra.")
+        except ValueError:
+            print("La opción no es válida!")
+
 if __name__ == "__main__":
     main()
